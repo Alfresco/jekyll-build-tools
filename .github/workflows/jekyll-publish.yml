@@ -45,7 +45,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Ruby
-        uses: ruby/setup-ruby@7f797815d8adceb1c412e7abefdd1ab4abc47a5f # v1.335.0
+        uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
         with:
           working-directory: ${{ inputs.working-directory }}
           bundler-cache: true
@@ -79,7 +79,7 @@ jobs:
 
       - name: Upload artifact
         if: ${{ inputs.publish }}
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: "${{ inputs.working-directory }}/_site/"
 
@@ -127,7 +127,7 @@ jobs:
           ls -la
 
       - name: Commit and push changes to ${{ inputs.publish-branch }} branch
-        uses: stefanzweifel/git-auto-commit-action@d0b01107b5db882071f96de5dd4b54961ea93f4c # v7.2.1
+        uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.1
         with:
           commit_message: "Update jekyll site"
           branch: ${{ inputs.publish-branch }}
